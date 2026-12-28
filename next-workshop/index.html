@@ -2,9 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>هدية ليك — ورشة جديدة من AI في حياتك</title>
-  <meta name="description" content="بعد نجاح الورشة الأولى، قررنا نعمل ليكم ورشة جديدة من AI في حياتك. اكشط البطاقة واكتشف التفاصيل والأسعار." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>هدية ليك — بوستر ورشة AI في حياتك الجاية</title>
+  <meta name="description" content="اكشط الغلاف الذهبي واكتشف بوستر الورشة الجاية من AI في حياتك بكل التفاصيل والأسعار." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -173,8 +173,7 @@
     .scratch-stage {
       position: relative;
       width: 100%;
-      aspect-ratio: 9 / 10;
-      min-height: 490px;
+      aspect-ratio: 179 / 224;
       border-radius: 17px;
       overflow: hidden;
       background:
@@ -339,6 +338,56 @@
       display: none;
     }
 
+
+    /* Revealed poster (full workshop poster under the gold cover) */
+    .poster-reveal {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+    .poster-reveal img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #0B081F;
+    }
+    .scratch-stage.is-revealed .poster-reveal {
+      animation: invitationReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .poster-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(5, 3, 18, 0.96);
+      display: block;
+      overflow: auto;
+      padding: 58px 12px 18px;
+      touch-action: pan-x pan-y pinch-zoom;
+      overscroll-behavior: contain;
+    }
+    .poster-lightbox img {
+      display: block;
+      width: 895px;
+      max-width: none;
+      height: auto;
+      border-radius: 8px;
+    }
+    .poster-close {
+      position: fixed;
+      top: 10px;
+      right: 12px;
+      z-index: 51;
+      padding: 8px 16px;
+      color: #140D2B;
+      background: #F3D993;
+      border: 0;
+      border-radius: 999px;
+      font: 700 16px inherit;
+      cursor: pointer;
+    }
+    .poster-lightbox[hidden] { display: none; }
+
     /* Footer controls */
     .card-footer {
       width: 100%;
@@ -442,6 +491,8 @@
       transform: translateY(0);
     }
 
+    .btn-replay[hidden] { display: none !important; }
+
     .btn-replay svg {
       width: 14px;
       height: 14px;
@@ -458,8 +509,7 @@
         padding: 16px 10px 24px;
       }
       .scratch-stage {
-        aspect-ratio: auto;
-        min-height: 470px;
+        aspect-ratio: 179 / 224;
       }
       .message-layer {
         padding: 20px 16px;
@@ -569,12 +619,12 @@
 
     <header class="intro-header">
       <h1 class="intro-title" id="introTitle">هدية ليك 🎁</h1>
-      <p class="intro-subtitle">اكشط الغلاف الذهبي واكتشف الخبر الجوّاه</p>
+      <p class="intro-subtitle">اكشط الغلاف الذهبي واكتشف بوستر الورشة الجوّاه</p>
     </header>
 
 
     <div class="card-mount">
-      <section class="scratch-stage" id="scratchStage" aria-label="بطاقة هدية تفاعلية لورشة جديدة من AI في حياتك">
+      <section class="scratch-stage" id="scratchStage" aria-label="بطاقة هدية تفاعلية: اكشط الغلاف الذهبي لترى بوستر الورشة الجاية من AI في حياتك">
         <div class="inner-frame" aria-hidden="true"></div>
 
         <span class="ornament tr" aria-hidden="true">
@@ -606,41 +656,13 @@
           </svg>
         </span>
 
-                <div class="message-layer" id="messageLayer">
-          <div class="message-greeting-wrap">
-            <span class="greeting-diamond" aria-hidden="true"></span>
-            <p class="message-greeting" id="messageGreeting">عندنا ليك خبر حلو 🎉</p>
-          </div>
-          <div class="message-body">
-            <p>بعد نجاح الورشة الأولى، قررنا نعمل ليكم ورشة جديدة من «AI في حياتك».</p>
-            <p>دي فرصتك لو داير تبدأ بداية صحيحة مع الذكاء الاصطناعي في حياتك اليومية وشغلك، أو لو كنت من الناس الما لحقت تحضر الأولى.</p>
-            <div class="info-box">
-              <strong>موعد الورشة:</strong> الجمعة 1 يناير 2027، من 7:30 إلى 9:30 مساءً بتوقيت القاهرة.
-            </div>
-            <div class="price-list" aria-label="أسعار التسجيل">
-              <div class="price-row price-early">
-                <span class="price-label">السعر المخطط للتسجيل المبكر<span class="early-period">الفترة المخططة: من الاثنين 28 ديسمبر 2026 الساعة 12:00 صباحًا إلى الأربعاء 30 ديسمبر 2026 الساعة 12:00 صباحًا بتوقيت القاهرة</span></span>
-                <span class="price-value">6 دولار أو ما يعادله</span>
-              </div>
-              <div class="price-row">
-                <span class="price-label">التسجيل المتأخر</span>
-                <span class="price-value">10 دولار أو ما يعادله</span>
-              </div>
-              <div class="price-row price-vip">
-                <span class="price-label">VIP</span>
-                <span class="price-value">20 دولار أو ما يعادله <small>مع امتيازات إضافية</small></span>
-              </div>
-            </div>
-            <p class="coming-soon">التسجيل لم يُفتح بعد؛ سيتم الإعلان عن رابط التسجيل قريبًا.</p>
-          </div>
-          <div class="message-closing">
-            <p class="message-signature">مع تحيات فريق عمل AI في حياتك</p>
-          </div>
+                <div class="poster-reveal" id="posterReveal">
+          <img src="poster.jpg" alt="بوستر ورشة AI في حياتك الجاية: ورشة عملية أونلاين للمبتدئين وذوي الخبرة البسيطة، يوم الجمعة 1 يناير، مع كل التفاصيل والأسعار" />
         </div>
         <canvas
           id="scratchCanvas"
           role="img"
-          aria-label="بطاقة هدية قابلة للكشط: اكشط هنا واكتشف خبر الورشة الجديدة"
+          aria-label="بطاقة هدية قابلة للكشط: اكشط هنا واكتشف بوستر الورشة الجاية"
         ></canvas>
         <canvas id="particleCanvas" aria-hidden="true"></canvas>
       </section>
@@ -654,12 +676,12 @@
         <div class="progress-label">
           <span>تم كشف</span>
           <span class="progress-pct" id="progressPct">0%</span>
-          <span>من الرسالة</span>
+          <span>من البوستر</span>
         </div>
       </div>
 
       <p class="revealed-note" id="revealedNote" aria-live="polite">
-        ظهر الخبر كاملًا — التسجيل لم يُفتح بعد، وسيُعلن عن الرابط قريبًا.
+        ظهر البوستر كاملًا — كبّره لقراءة كل التفاصيل والأسعار.
       </p>
 
       <button type="button" class="btn-replay" id="replayBtn">
@@ -669,8 +691,19 @@
         </svg>
         <span>إعادة التجربة</span>
       </button>
+      <button type="button" class="btn-replay" id="zoomBtn" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3M11 8v6M8 11h6" />
+        </svg>
+        <span>تكبير البوستر</span>
+      </button>
     </div>
   </main>
+
+  <div class="poster-lightbox" id="posterLightbox" hidden role="dialog" aria-label="بوستر الورشة مكبّرًا">
+    <button class="poster-close" id="posterClose" type="button" aria-label="إغلاق البوستر المكبّر">إغلاق ✕</button>
+    <img src="poster.jpg" alt="بوستر ورشة AI في حياتك الجاية مكبّرًا" />
+  </div>
 
   <script>
     (function () {
@@ -695,6 +728,8 @@
       const progressPct = document.getElementById('progressPct');
       const revealedNote = document.getElementById('revealedNote');
       const replayBtn = document.getElementById('replayBtn');
+      const zoomBtn = document.getElementById('zoomBtn');
+      const posterLightbox = document.getElementById('posterLightbox');
 
       let currentStyle = 'gift';
       let width = 0;
@@ -760,15 +795,15 @@
           width * 0.5, height * 0.36, width * 0.08,
           width * 0.5, height * 0.5, Math.max(width, height) * 0.78
         );
-        paperGrad.addColorStop(0, '#2F1B66');
-        paperGrad.addColorStop(0.55, '#1B1040');
-        paperGrad.addColorStop(1, '#0F0828');
+        paperGrad.addColorStop(0, '#F3DB9A');
+        paperGrad.addColorStop(0.55, '#C79A43');
+        paperGrad.addColorStop(1, '#80571E');
         ctx.fillStyle = paperGrad;
         ctx.fillRect(0, 0, width, height);
 
         // Subtle diamond embossed gold foil pattern
         const step = 36;
-        ctx.strokeStyle = 'rgba(224, 184, 98, 0.065)';
+        ctx.strokeStyle = 'rgba(92, 56, 14, 0.18)';
         ctx.lineWidth = 0.8;
         ctx.beginPath();
         for (let y = -step; y < height + step * 2; y += step) {
@@ -783,7 +818,7 @@
         ctx.stroke();
 
         // Tiny gold star-dots at pattern centers
-        ctx.fillStyle = 'rgba(243, 217, 147, 0.09)';
+        ctx.fillStyle = 'rgba(255, 249, 220, 0.22)';
         for (let y = -step; y < height + step * 2; y += step) {
           for (let x = -step; x < width + step * 2; x += step) {
             ctx.beginPath();
@@ -864,7 +899,7 @@
 
         // Sculpted Satin Bow + Hanging gold-ivory Gift Tag
         const bowScale = Math.max(0.82, Math.min(1.12, width / 480));
-        const badgeText = 'اكشط هنا واكتشف الخبر الجوّا';
+        const badgeText = 'اكشط هنا واكتشف البوستر الجوّا';
         const fontSize = Math.max(14, Math.min(17, Math.round(width * 0.034)));
         ctx.font = '700 ' + fontSize + 'px "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif';
         const textWidth = ctx.measureText(badgeText).width;
@@ -1062,7 +1097,7 @@
         currentStyle = 'gift';
         canvas.setAttribute(
           'aria-label',
-          'بطاقة هدية قابلة للكشط: اكشط هنا واكتشف خبر الورشة الجديدة'
+          'بطاقة هدية قابلة للكشط: اكشط هنا واكتشف بوستر الورشة الجاية'
         );
         if (shouldReset) {
           resetCard();
@@ -1193,6 +1228,7 @@
         stage.classList.add('is-revealed');
         progressWrap.classList.add('is-hidden');
         revealedNote.classList.add('is-visible');
+        if (zoomBtn) zoomBtn.hidden = false;
       }
 
       function resetCard() {
@@ -1212,6 +1248,8 @@
         canvas.classList.remove('is-cleared');
         progressWrap.classList.remove('is-hidden');
         revealedNote.classList.remove('is-visible');
+        if (zoomBtn) zoomBtn.hidden = true;
+        if (posterLightbox) posterLightbox.hidden = true;
         updateProgress(0);
 
         resizeCanvases();
@@ -1273,6 +1311,11 @@
       canvas.addEventListener('pointercancel', onPointerUp);
 
       replayBtn.addEventListener('click', resetCard);
+
+      if (zoomBtn && posterLightbox) {
+        zoomBtn.addEventListener('click', function () { posterLightbox.hidden = false; });
+        document.getElementById('posterClose').addEventListener('click', function () { posterLightbox.hidden = true; });
+      }
 
       let resizeTimer = null;
       window.addEventListener('resize', function () {
